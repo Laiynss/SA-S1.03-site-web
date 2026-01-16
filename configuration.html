@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration - SAÉ S1.03</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">SAÉ S1.03</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="virtualisation.html">Virtualisation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="creation-vm.html">Création VM</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="configuration.html">Configuration</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="serveur-web.html">Serveur Web</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gantt.html">Planning</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-5">
+        <h1 class="mb-4">Configuration du système</h1>
+
+        <div class="row">
+            <div class="col-12">
+                <h2>Gestion des utilisateurs et groupes</h2>
+                <p>
+                    Après l'installation d'Ubuntu, nous avons configuré le système multi-utilisateurs
+                    en créant les comptes et groupes nécessaires conformément aux exigences du projet.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h3>Création du groupe</h3>
+                <p>Commande utilisée :</p>
+                <pre class="bg-light p-3 rounded"><code>sudo groupadd Trinome01</code></pre>
+                <p>
+                    Cette commande crée un groupe nommé <strong>Trinome01</strong> qui regroupera
+                    les trois utilisateurs du trinôme.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h3>Création des utilisateurs</h3>
+                <p>Commandes utilisées :</p>
+                <pre class="bg-light p-3 rounded"><code>sudo adduser Trinome01_1
+sudo adduser Trinome01_2
+sudo adduser Trinome01_3</code></pre>
+                <p>
+                    Trois comptes utilisateurs standards ont été créés, un pour chaque membre du trinôme.
+                    La commande <code>adduser</code> crée automatiquement le répertoire personnel de
+                    chaque utilisateur dans <code>/home/</code>.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h3>Ajout des utilisateurs au groupe</h3>
+                <img src="img/07-configuration-groupe.png" class="img-fluid rounded mb-3" alt="Configuration groupe">
+                <p>Commandes utilisées :</p>
+                <pre class="bg-light p-3 rounded"><code>sudo usermod -aG Trinome01 Trinome01_1
+sudo usermod -aG Trinome01 Trinome01_2
+sudo usermod -aG Trinome01 Trinome01_3</code></pre>
+                <p>
+                    L'option <code>-aG</code> permet d'ajouter les utilisateurs au groupe Trinome01
+                    sans supprimer leurs autres appartenances. La commande <code>getent group Trinome01</code>
+                    permet de vérifier que les trois utilisateurs sont bien membres du groupe.
+                </p>
+
+                <h4 class="mt-4">Vérification de la configuration</h4>
+                <img src="img/09-commandes-terminal.png" class="img-fluid rounded mb-3" alt="Commandes terminal complètes">
+                <p>
+                    Cette capture d'écran montre l'ensemble des commandes exécutées pour configurer
+                    le système avec les groupes et utilisateurs. On peut voir :
+                </p>
+                <ul>
+                    <li>L'ajout des trois utilisateurs au groupe Trinome01 avec <code>sudo usermod -aG</code></li>
+                    <li>La vérification avec <code>getent group Trinome01</code> qui affiche bien les trois membres</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Personnalisation du prompt</h2>
+                <p>
+                    Le prompt (invite de commande) a été personnalisé pour afficher le nom de l'utilisateur
+                    courant. Cette personnalisation améliore la lisibilité et permet d'identifier rapidement
+                    le compte utilisé.
+                </p>
+
+                <h3 class="mt-4">Modification du fichier .bashrc</h3>
+                <p>Commande utilisée :</p>
+                <pre class="bg-light p-3 rounded"><code>echo 'export PS1="\u@\h:\w\$ "' >> ~/.bashrc
+source ~/.bashrc</code></pre>
+
+                <h3 class="mt-4">Explication des variables</h3>
+                <ul>
+                    <li><code>\u</code> : Nom de l'utilisateur courant</li>
+                    <li><code>\h</code> : Nom de l'hôte (hostname)</li>
+                    <li><code>\w</code> : Répertoire de travail courant</li>
+                    <li><code>\$</code> : Symbole $ pour utilisateur normal, # pour root</li>
+                </ul>
+
+                <p>
+                    Le fichier <code>.bashrc</code> est un script shell exécuté à chaque ouverture
+                    de terminal. La variable <code>PS1</code> (Prompt String 1) définit l'apparence
+                    du prompt principal.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Récapitulatif de la configuration</h2>
+                <table class="table table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Élément</th>
+                            <th>Valeur</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Compte administrateur</td>
+                            <td>admin_Gr03_Trinome01</td>
+                            <td>Compte avec privilèges sudo</td>
+                        </tr>
+                        <tr>
+                            <td>Groupe</td>
+                            <td>Trinome01</td>
+                            <td>Groupe regroupant les utilisateurs du trinôme</td>
+                        </tr>
+                        <tr>
+                            <td>Utilisateur 1</td>
+                            <td>Trinome01_1</td>
+                            <td>Membre du groupe Trinome01</td>
+                        </tr>
+                        <tr>
+                            <td>Utilisateur 2</td>
+                            <td>Trinome01_2</td>
+                            <td>Membre du groupe Trinome01</td>
+                        </tr>
+                        <tr>
+                            <td>Utilisateur 3</td>
+                            <td>Trinome01_3</td>
+                            <td>Membre du groupe Trinome01</td>
+                        </tr>
+                        <tr>
+                            <td>Prompt personnalisé</td>
+                            <td>utilisateur@hôte:répertoire$</td>
+                            <td>Affiche les informations de session</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Commandes de vérification</h2>
+                <p>Pour vérifier la configuration effectuée :</p>
+                <pre class="bg-light p-3 rounded"><code># Lister les utilisateurs du système
+cat /etc/passwd | grep Trinome
+
+# Vérifier les membres d'un groupe
+getent group Trinome01
+
+# Afficher les groupes d'un utilisateur
+groups Trinome01_1
+
+# Tester le prompt
+echo $PS1</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">SAÉ S1.03 - Période B - Novembre 2025 à Janvier 2026</p>
+                    <p class="mb-0">IUT de Paris Rives de Seine - Département Informatique</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

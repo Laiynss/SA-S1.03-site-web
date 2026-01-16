@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Création VM - SAÉ S1.03</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">SAÉ S1.03</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="virtualisation.html">Virtualisation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="creation-vm.html">Création VM</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="configuration.html">Configuration</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="serveur-web.html">Serveur Web</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gantt.html">Planning</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-5">
+        <h1 class="mb-4">Création de la machine virtuelle</h1>
+
+        <div class="row">
+            <div class="col-12">
+                <h2>Choix de la plateforme de virtualisation</h2>
+                <p>
+                    Pour ce projet, nous avons choisi <strong>VirtualBox 7.0</strong> pour les raisons suivantes :
+                </p>
+                <ul>
+                    <li>Logiciel gratuit et open source</li>
+                    <li>Compatible avec Windows, Linux et macOS</li>
+                    <li>Interface simple et intuitive</li>
+                    <li>Documentation abondante</li>
+                    <li>Parfaitement adapté au développement et à la formation</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Étapes de création</h2>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Étape 1 : Lancement de VirtualBox</h5>
+                    </div>
+                    <div class="card-body">
+                        <img src="img/01-virtualbox-accueil.png" class="img-fluid rounded mb-3" alt="VirtualBox accueil">
+                        <p>
+                            Ouverture de VirtualBox et accès au gestionnaire de machines virtuelles.
+                            L'interface permet de créer, configurer et gérer les machines virtuelles.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Étape 2 : Configuration de base</h5>
+                    </div>
+                    <div class="card-body">
+                        <img src="img/02-creation-vm-nom.png" class="img-fluid rounded mb-3" alt="Nom et système">
+                        <h6>Choix effectués :</h6>
+                        <ul>
+                            <li><strong>Nom :</strong> sae1.03</li>
+                            <li><strong>Système d'exploitation :</strong> Ubuntu (64-bit)</li>
+                            <li><strong>Image ISO :</strong> ubuntu-24.04.3-desktop-amd64.iso</li>
+                        </ul>
+                        <p><strong>Justification :</strong></p>
+                        <p>
+                            Ubuntu 24.04 LTS est une distribution stable avec un support à long terme,
+                            idéale pour l'apprentissage. La version Desktop offre une interface graphique
+                            facilitant la prise en main pour les débutants.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Étape 3 : Allocation des ressources matérielles</h5>
+                    </div>
+                    <div class="card-body">
+                        <img src="img/03-configuration-materiel.png" class="img-fluid rounded mb-3" alt="Configuration matériel">
+                        <h6>Ressources allouées :</h6>
+                        <ul>
+                            <li><strong>Mémoire vive :</strong> 2048 MB (2 Go)</li>
+                            <li><strong>Processeurs :</strong> 1 CPU</li>
+                            <li><strong>Disque dur :</strong> 25 Go</li>
+                        </ul>
+                        <p><strong>Justification :</strong></p>
+                        <ul>
+                            <li><strong>RAM :</strong> 2 Go est le minimum pour Ubuntu Desktop. Suffisant pour
+                            un usage basique et l'hébergement d'un serveur web léger.</li>
+                            <li><strong>CPU :</strong> Un seul processeur suffit pour les tâches demandées
+                            (serveur web, développement).</li>
+                            <li><strong>Disque :</strong> 25 Go permettent d'installer le système, les outils
+                            de développement et de conserver de l'espace pour les données.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Étape 4 : Récapitulatif</h5>
+                    </div>
+                    <div class="card-body">
+                        <img src="img/04-recapitulatif.png" class="img-fluid rounded mb-3" alt="Récapitulatif">
+                        <p>
+                            Vérification finale de la configuration avant la création de la machine virtuelle.
+                            Tous les paramètres sont confirmés et la VM est prête à être créée.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Étape 5 : Installation d'Ubuntu</h5>
+                    </div>
+                    <div class="card-body">
+                        <img src="img/06-installation-ubuntu.png" class="img-fluid rounded mb-3" alt="Installation Ubuntu">
+                        <p>
+                            Lancement de l'installation d'Ubuntu à partir de l'image ISO. L'installateur
+                            graphique guide l'utilisateur à travers les différentes étapes : choix de la langue,
+                            du clavier, partitionnement du disque et création du compte utilisateur initial.
+                        </p>
+                        <p>
+                            Configuration choisie : installation standard avec effacement du disque virtuel
+                            et création des partitions automatiques (sda1 et sda2 en ext4).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Étape 6 : Création du compte administrateur</h5>
+                    </div>
+                    <div class="card-body">
+                        <img src="img/05-creation-utilisateur.png" class="img-fluid rounded mb-3" alt="Création utilisateur">
+                        <p>
+                            Création du compte administrateur principal lors de l'installation :
+                        </p>
+                        <ul>
+                            <li><strong>Nom :</strong> admin_Gr03_Trinome01</li>
+                            <li><strong>Nom d'utilisateur :</strong> admin-gr03-trinome01</li>
+                            <li><strong>Nom de l'ordinateur :</strong> admin-gr03-trinome01-VirtualBox</li>
+                        </ul>
+                        <p>
+                            Ce compte dispose des privilèges sudo pour administrer le système.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Résumé des choix techniques</h2>
+                <table class="table table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Élément</th>
+                            <th>Choix</th>
+                            <th>Justification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hyperviseur</td>
+                            <td>VirtualBox 7.0</td>
+                            <td>Gratuit, multi-plateforme, adapté à la formation</td>
+                        </tr>
+                        <tr>
+                            <td>Distribution Linux</td>
+                            <td>Ubuntu 24.04 LTS Desktop</td>
+                            <td>Stable, support long terme, interface graphique</td>
+                        </tr>
+                        <tr>
+                            <td>RAM</td>
+                            <td>2048 MB</td>
+                            <td>Minimum requis pour Ubuntu Desktop</td>
+                        </tr>
+                        <tr>
+                            <td>Processeurs</td>
+                            <td>1 CPU</td>
+                            <td>Suffisant pour les besoins du projet</td>
+                        </tr>
+                        <tr>
+                            <td>Disque dur</td>
+                            <td>25 Go (VDI dynamique)</td>
+                            <td>Espace suffisant, allocation dynamique économise l'espace</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">SAÉ S1.03 - Période B - Novembre 2025 à Janvier 2026</p>
+                    <p class="mb-0">IUT de Paris Rives de Seine - Département Informatique</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

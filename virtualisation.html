@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtualisation - SAÉ S1.03</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">SAÉ S1.03</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="virtualisation.html">Virtualisation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="creation-vm.html">Création VM</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="configuration.html">Configuration</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="serveur-web.html">Serveur Web</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gantt.html">Planning</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-5">
+        <h1 class="mb-4">La virtualisation</h1>
+
+        <div class="row">
+            <div class="col-12">
+                <h2>Définition de la virtualisation</h2>
+                <p>
+                    La virtualisation est une technologie qui permet de créer plusieurs environnements
+                    virtuels isolés sur une seule machine physique. Elle repose sur l'utilisation d'un
+                    hyperviseur qui gère les ressources matérielles et les distribue entre les différentes
+                    machines virtuelles.
+                </p>
+                <p>
+                    Cette technologie permet d'optimiser l'utilisation des ressources matérielles,
+                    de simplifier la gestion des serveurs et d'isoler les environnements de développement
+                    et de production.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Différences entre émulateur, simulateur et virtualisation</h2>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Émulateur</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            Un émulateur reproduit le comportement d'un système matériel complet en logiciel.
+                            Il permet d'exécuter du code conçu pour une architecture différente de celle de
+                            la machine hôte. Par exemple, un émulateur ARM sur un processeur x86.
+                        </p>
+                        <p class="mb-0"><strong>Performance :</strong> Généralement lente car tout est traduit</p>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Simulateur</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            Un simulateur reproduit uniquement le comportement fonctionnel d'un système,
+                            sans nécessairement reproduire son architecture matérielle interne. Il est
+                            utilisé principalement pour les tests et la formation.
+                        </p>
+                        <p class="mb-0"><strong>Performance :</strong> Variable selon l'implémentation</p>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-warning">
+                        <h5 class="mb-0">Virtualisation</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            La virtualisation crée des environnements isolés sur du matériel de même
+                            architecture. L'hyperviseur permet aux machines virtuelles d'accéder
+                            directement au matériel physique pour certaines opérations.
+                        </p>
+                        <p class="mb-0"><strong>Performance :</strong> Proche du natif grâce aux extensions matérielles (VT-x, AMD-V)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Types de virtualisation</h2>
+
+                <h3 class="mt-4">VirtualBox</h3>
+                <p>
+                    <strong>Type :</strong> Hyperviseur de type 2 (hébergé)<br>
+                    <strong>Caractéristiques :</strong> Gratuit, open source, multi-plateforme<br>
+                    <strong>Usage :</strong> Développement, tests, formation
+                </p>
+
+                <h3 class="mt-4">VMWare Workstation</h3>
+                <p>
+                    <strong>Type :</strong> Hyperviseur de type 2<br>
+                    <strong>Caractéristiques :</strong> Payant, performances optimisées, fonctionnalités avancées<br>
+                    <strong>Usage :</strong> Professionnel, développement avancé
+                </p>
+
+                <h3 class="mt-4">Stratus</h3>
+                <p>
+                    <strong>Type :</strong> Solution de virtualisation cloud<br>
+                    <strong>Caractéristiques :</strong> Haute disponibilité, tolérance aux pannes<br>
+                    <strong>Usage :</strong> Infrastructure critique, production
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Sauvegarde de la machine virtuelle</h2>
+                <p>
+                    Dans VirtualBox, une machine virtuelle est sauvegardée sous forme de fichiers
+                    dans un dossier dédié. Les principaux fichiers sont :
+                </p>
+                <ul>
+                    <li><strong>.vbox</strong> : Fichier de configuration XML contenant les paramètres de la VM</li>
+                    <li><strong>.vdi</strong> : Fichier du disque dur virtuel (Virtual Disk Image)</li>
+                    <li><strong>.vbox-prev</strong> : Sauvegarde de la configuration précédente</li>
+                </ul>
+                <p>
+                    <strong>Emplacement par défaut :</strong> <code>C:\Users\[utilisateur]\VirtualBox VMs\</code>
+                </p>
+                <p>
+                    La sauvegarde peut être effectuée en copiant le dossier complet de la VM ou en
+                    utilisant la fonction d'export au format OVA (Open Virtualization Appliance).
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">SAÉ S1.03 - Période B - Novembre 2025 à Janvier 2026</p>
+                    <p class="mb-0">IUT de Paris Rives de Seine - Département Informatique</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

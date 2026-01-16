@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serveur Web - SAÉ S1.03</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">SAÉ S1.03</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="virtualisation.html">Virtualisation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="creation-vm.html">Création VM</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="configuration.html">Configuration</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="serveur-web.html">Serveur Web</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gantt.html">Planning</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-5">
+        <h1 class="mb-4">Installation et configuration du serveur web</h1>
+
+        <div class="row">
+            <div class="col-12">
+                <h2>Choix du serveur web</h2>
+                <p>
+                    Pour ce projet, nous avons choisi <strong>Nginx</strong> comme serveur web.
+                </p>
+
+                <h3 class="mt-4">Comparaison Apache vs Nginx</h3>
+                <table class="table table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Critère</th>
+                            <th>Apache</th>
+                            <th>Nginx</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Architecture</td>
+                            <td>Processus/threads</td>
+                            <td>Événementielle asynchrone</td>
+                        </tr>
+                        <tr>
+                            <td>Performance</td>
+                            <td>Bonne pour contenu dynamique</td>
+                            <td>Excellente pour contenu statique</td>
+                        </tr>
+                        <tr>
+                            <td>Consommation mémoire</td>
+                            <td>Plus élevée</td>
+                            <td>Plus faible</td>
+                        </tr>
+                        <tr>
+                            <td>Configuration</td>
+                            <td>.htaccess possible</td>
+                            <td>Fichiers de configuration centralisés</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="alert alert-info mt-3">
+                    <strong>Notre choix :</strong> Nginx est plus léger et performant pour servir
+                    du contenu HTML/CSS statique, ce qui correspond parfaitement aux besoins de ce projet.
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Installation de Nginx</h2>
+
+                <h3>Mise à jour du système</h3>
+                <pre class="bg-light p-3 rounded"><code>sudo apt update
+sudo apt upgrade -y</code></pre>
+                <p>
+                    Avant d'installer de nouveaux paquets, il est recommandé de mettre à jour la liste
+                    des paquets disponibles et d'installer les mises à jour de sécurité.
+                </p>
+
+                <h3 class="mt-4">Installation du serveur Nginx</h3>
+                <pre class="bg-light p-3 rounded"><code>sudo apt install nginx -y</code></pre>
+                <p>
+                    Cette commande télécharge et installe Nginx ainsi que ses dépendances.
+                    L'option <code>-y</code> accepte automatiquement l'installation.
+                </p>
+
+                <h3 class="mt-4">Démarrage et activation du service</h3>
+                <pre class="bg-light p-3 rounded"><code>sudo systemctl start nginx
+sudo systemctl enable nginx</code></pre>
+                <p>
+                    <code>start</code> : Démarre le service immédiatement<br>
+                    <code>enable</code> : Configure le service pour qu'il démarre automatiquement au démarrage du système
+                </p>
+
+                <h3 class="mt-4">Vérification du statut</h3>
+                <pre class="bg-light p-3 rounded"><code>sudo systemctl status nginx</code></pre>
+                <p>
+                    Cette commande affiche l'état du service Nginx et permet de vérifier qu'il fonctionne
+                    correctement (status: active running).
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Test du serveur</h2>
+                <img src="img/08-nginx-fonctionnel.png" class="img-fluid rounded mb-3" alt="Nginx fonctionnel">
+                <p>
+                    Après l'installation, nous avons testé le serveur en accédant à <code>http://localhost</code>
+                    depuis le navigateur Firefox de la machine virtuelle. La page "Welcome to nginx!" confirme
+                    que le serveur web est correctement installé et fonctionnel.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Configuration du serveur</h2>
+
+                <h3>Structure des fichiers Nginx</h3>
+                <ul>
+                    <li><code>/etc/nginx/nginx.conf</code> : Fichier de configuration principal</li>
+                    <li><code>/etc/nginx/sites-available/</code> : Configurations des sites disponibles</li>
+                    <li><code>/etc/nginx/sites-enabled/</code> : Liens symboliques vers les sites actifs</li>
+                    <li><code>/var/www/html/</code> : Répertoire racine des fichiers web par défaut</li>
+                </ul>
+
+                <h3 class="mt-4">Déploiement du site</h3>
+                <p>Les fichiers HTML/CSS de ce rapport ont été placés dans le répertoire <code>/var/www/html/</code>.</p>
+                <pre class="bg-light p-3 rounded"><code># Créer la structure
+sudo mkdir -p /var/www/html
+
+# Copier les fichiers depuis le dossier partagé
+sudo cp -r /mnt/partage/site_web/* /var/www/html/
+
+# Donner les permissions appropriées
+sudo chown -R www-data:www-data /var/www/html
+sudo chmod -R 755 /var/www/html</code></pre>
+
+                <h3 class="mt-4">Vérification des fichiers déployés</h3>
+                <img src="img/11-fichiers-nginx.png" class="img-fluid rounded mb-3" alt="Fichiers dans Nginx">
+                <p>
+                    Cette capture d'écran montre la liste des fichiers correctement déployés dans
+                    le répertoire <code>/var/www/html/</code>. On peut voir :
+                </p>
+                <ul>
+                    <li>Tous les fichiers HTML (index.html, virtualisation.html, creation-vm.html, etc.)</li>
+                    <li>Le dossier <code>css/</code> contenant les styles</li>
+                    <li>Le dossier <code>img/</code> contenant les captures d'écran</li>
+                    <li>Les permissions correctes (www-data:www-data)</li>
+                </ul>
+
+                <h3 class="mt-4">Architecture du site</h3>
+                <pre class="bg-light p-3 rounded"><code>/var/www/html/
+├── index.html
+├── virtualisation.html
+├── creation-vm.html
+├── configuration.html
+├── serveur-web.html
+├── gantt.html
+├── css/
+│   └── style.css
+└── img/
+    ├── 01-virtualbox-accueil.png
+    ├── 02-creation-vm-nom.png
+    ├── 03-configuration-materiel.png
+    ├── 04-recapitulatif.png
+    ├── 05-creation-utilisateur.png
+    ├── 06-installation-ubuntu.png
+    ├── 07-configuration-groupe.png
+    ├── 08-nginx-fonctionnel.png
+    ├── 09-commandes-terminal.png
+    ├── 10-site-fonctionnel.png
+    └── 11-fichiers-nginx.png</code></pre>
+
+                <p>
+                    Cette organisation sépare clairement le contenu HTML, les styles CSS et les images,
+                    ce qui facilite la maintenance et respecte les bonnes pratiques de développement web.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Résultat final</h2>
+                <img src="img/10-site-fonctionnel.png" class="img-fluid rounded mb-3" alt="Site web fonctionnel">
+                <p>
+                    Après le déploiement complet, le site est accessible via <code>http://localhost</code>.
+                    Cette capture d'écran montre la page d'accueil du site avec :
+                </p>
+                <ul>
+                    <li>La barre de navigation Bootstrap fonctionnelle</li>
+                    <li>Le titre et la présentation du projet</li>
+                    <li>La mise en page responsive</li>
+                    <li>Les styles CSS correctement appliqués</li>
+                </ul>
+                <p>
+                    Le site est maintenant pleinement opérationnel et accessible pour l'évaluation.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Commandes utiles</h2>
+                <pre class="bg-light p-3 rounded"><code># Redémarrer Nginx après modification
+sudo systemctl restart nginx
+
+# Recharger la configuration sans interruption
+sudo systemctl reload nginx
+
+# Tester la configuration
+sudo nginx -t
+
+# Voir les logs d'erreur
+sudo tail -f /var/log/nginx/error.log
+
+# Voir les logs d'accès
+sudo tail -f /var/log/nginx/access.log</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">SAÉ S1.03 - Période B - Novembre 2025 à Janvier 2026</p>
+                    <p class="mb-0">IUT de Paris Rives de Seine - Département Informatique</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
